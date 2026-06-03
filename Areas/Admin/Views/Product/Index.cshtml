@@ -1,0 +1,65 @@
+﻿@model List<Product>
+
+<div>
+    <div class="mb-3">
+        <a class="btn btn-primary" asp-controller="Product" asp-action="Create">Create</a>
+    </div>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Name</th>
+                <th scope="col">Surname</th>
+                <th scope="col">Description</th>
+                <th scope="col">Position</th>
+                <th scope="col">Image</th>
+                <th scope="col">Status</th>
+                <th colspan="2">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Product product in Model)
+            {
+                <tr>
+                    <th scope="row">@product.Id</th>
+                    <td>@product.Name</td>
+                    <td>@product.Price</td>
+                    <td>@product.Description</td>
+                    <td>@product.Category?.Name</td>
+                    <td>
+                        <img style="width:90px; height:90px; object-fit:cover;" src="~/uploads/products/@product.ImageUrl" alt="Product Image" />
+                    </td>
+                    <td>
+                        @if (!product.IsDeleted)
+                        {
+                            <span class="text-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">Inactive</span>
+                        }
+                    </td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <a asp-action="Update" asp-route-id="@product.Id" class="btn btn-warning">Update</a>
+
+                            @if (!product.IsDeleted)
+                            {
+                                <form asp-controller="Product" asp-action="Delete" asp-route-id="@product.Id" method="post" style="display:inline;">
+                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form asp-controller="Product" asp-action="Restore" asp-route-id="@product.Id" method="post" style="display:inline;">
+                                    <button type="submit" class="btn btn-success">Restore</button>
+                                </form>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
